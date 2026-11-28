@@ -1,0 +1,9 @@
+{
+  "network": "fuji",
+  "chainId": 43113,
+  "contractAddress": "0xB2f43AA68c9933bBA80d2132d3db5bb0e7994F85",
+  "deployer": "0x471F7f2ceE3853c921f9442F89f2a3CAF0C756aF",
+  "bankA": "0x5D0398C83dE18024EdD5608F5094dc449AE0b0A5",
+  "bankB": "0x396F7C35D253DB862EfC700b6c682876b2cde56F",
+  "deployedAt": "2026-11-27T20:50:29.740Z"
+}

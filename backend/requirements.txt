@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+web3
+python-dotenv
+pydantic-settings
+pytest
+httpx
+PyMuPDF
+python-multipart
+RapidFuzz

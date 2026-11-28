@@ -1,0 +1,30 @@
+{
+  "name": "fintrust-contracts",
+  "version": "1.0.0",
+  "description": "FinTrust - Shared Invoice Financing Registry on Avalanche Fuji",
+  "main": "index.js",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy:fuji": "hardhat run scripts/deploy.js --network fuji",
+    "demo:fuji": "hardhat run scripts/demo-scenario.js --network fuji",
+    "node:local": "hardhat node",
+    "deploy:local": "hardhat run scripts/deploy.js --network localhost"
+  },
+  "keywords": [
+    "avalanche",
+    "hardhat",
+    "invoice-financing",
+    "solidity",
+    "smart-contracts"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@openzeppelin/contracts": "^5.0.2",
+    "dotenv": "^16.4.5",
+    "ethers": "^6.13.0",
+    "hardhat": "^2.22.2"
+  }
+}

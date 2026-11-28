@@ -1,0 +1,52 @@
+[
+  {
+    "input": {
+      "supplierId": "SUPPLIER-ALPHA",
+      "buyerId": "BUYER-BETA",
+      "amountCents": 10000000,
+      "currency": "USD",
+      "invoiceDate": "2026-11-26"
+    },
+    "expectedKey": "0x2ebee38c2c8a40b9443527a014792429e3a368d9bc44dd80a46d4cc535a0b753"
+  },
+  {
+    "input": {
+      "supplierId": " ACME-LOGISTICS ",
+      "buyerId": " mega-corp ",
+      "amountCents": "4500000",
+      "currency": " eur ",
+      "invoiceDate": "2026-10-15"
+    },
+    "expectedKey": "0xa7953fa2f0a39fd25ba8d5c46559243a1182fd7cd34c1143883515e855c2c7b6"
+  },
+  {
+    "input": {
+      "supplierId": "TECH-SUPPLY-CO",
+      "buyerId": "ENTERPRISE-GLOBAL",
+      "amountCents": 500000,
+      "currency": "USD",
+      "invoiceDate": "2026-01-01"
+    },
+    "expectedKey": "0x15f445481c2f72b3502efdc2dd86e2bae65d535f6e079c0210674c4cab033c59"
+  },
+  {
+    "input": {
+      "supplierId": "MICRO-CHIPS-LTD",
+      "buyerId": "AUTO-MAKER-INC",
+      "amountCents": 125000000,
+      "currency": "GBP",
+      "invoiceDate": "2026-05-20"
+    },
+    "expectedKey": "0xaea34fe438f2bdce4f5c34fab36c7c75a6006e89bf6eec93ef4d449c916fd91e"
+  },
+  {
+    "input": {
+      "supplierId": "RETAIL-WHOLESALE",
+      "buyerId": "DISTRIBUTOR-PRIME",
+      "amountCents": 9999,
+      "currency": "CAD",
+      "invoiceDate": "2026-12-31"
+    },
+    "expectedKey": "0x219dd7c826846a8abf7253060c0fb2744c010aee3b2cfb3abbce7f0adeb68368"
+  }
+]
