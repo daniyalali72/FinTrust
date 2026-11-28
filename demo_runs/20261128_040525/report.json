@@ -1,0 +1,312 @@
+{
+  "run_id": "20261128_040525",
+  "synthetic_data": true,
+  "note": "All data is synthetic and similarity values are computed by the heuristic engine, not a validated fraud model.",
+  "invoice_key": "0x656c0c40942a981500f6420c8f4ef56886728b5ed30674ea30268263df32ec09",
+  "actions": [
+    {
+      "step": 3,
+      "action": "REGISTER",
+      "bank": "BANK_A",
+      "tx_hash": "0x36ab638679583bbf44ffa282b08bcaafe0550364194bf72c1031757c57f54d04",
+      "status": "CONFIRMED",
+      "block_number": 61747271,
+      "explorer_url": "https://testnet.snowscan.xyz/tx/0x36ab638679583bbf44ffa282b08bcaafe0550364194bf72c1031757c57f54d04",
+      "invoice_key": "0x656c0c40942a981500f6420c8f4ef56886728b5ed30674ea30268263df32ec09",
+      "max_financeable_cents": 8000000,
+      "request_id": null,
+      "request_status": null,
+      "reject_reason": null,
+      "total_financed_cents": null,
+      "total_reserved_cents": null,
+      "remaining_capacity_cents": null,
+      "duplicate_attempts": null
+    },
+    {
+      "step": "4a",
+      "action": "REQUEST_40K",
+      "bank": "BANK_A",
+      "tx_hash": "0x814672e86d2df96f5028aad5c5770f652db47e584ed3fe392440fef708dc2d8b",
+      "status": "CONFIRMED",
+      "block_number": 61747276,
+      "explorer_url": "https://testnet.snowscan.xyz/tx/0x814672e86d2df96f5028aad5c5770f652db47e584ed3fe392440fef708dc2d8b",
+      "invoice_key": "0x656c0c40942a981500f6420c8f4ef56886728b5ed30674ea30268263df32ec09",
+      "max_financeable_cents": null,
+      "request_id": 4,
+      "request_status": "PENDING",
+      "reject_reason": "NONE",
+      "total_financed_cents": null,
+      "total_reserved_cents": null,
+      "remaining_capacity_cents": null,
+      "duplicate_attempts": null
+    },
+    {
+      "step": "4b",
+      "action": "APPROVE_40K",
+      "bank": "BANK_A",
+      "tx_hash": "0xff7b592dfb99bbc8e8ddea9c6e54d8f4eabe2d8772bce4075ab0edcbc9b50849",
+      "status": "CONFIRMED",
+      "block_number": 61747278,
+      "explorer_url": "https://testnet.snowscan.xyz/tx/0xff7b592dfb99bbc8e8ddea9c6e54d8f4eabe2d8772bce4075ab0edcbc9b50849",
+      "invoice_key": "0x656c0c40942a981500f6420c8f4ef56886728b5ed30674ea30268263df32ec09",
+      "max_financeable_cents": null,
+      "request_id": 4,
+      "request_status": null,
+      "reject_reason": null,
+      "total_financed_cents": 4000000,
+      "total_reserved_cents": 0,
+      "remaining_capacity_cents": 4000000,
+      "duplicate_attempts": null
+    },
+    {
+      "step": 5,
+      "action": "FLAG_DUPLICATE_03",
+      "bank": "BANK_B",
+      "tx_hash": "0x53fd0105215b6a802266779521788594f22dddb4ab6efe67c14152d91ac7ef4e",
+      "status": "CONFIRMED",
+      "block_number": 61747281,
+      "explorer_url": "https://testnet.snowscan.xyz/tx/0x53fd0105215b6a802266779521788594f22dddb4ab6efe67c14152d91ac7ef4e",
+      "invoice_key": "0x656c0c40942a981500f6420c8f4ef56886728b5ed30674ea30268263df32ec09",
+      "max_financeable_cents": null,
+      "request_id": null,
+      "request_status": null,
+      "reject_reason": null,
+      "total_financed_cents": null,
+      "total_reserved_cents": null,
+      "remaining_capacity_cents": null,
+      "duplicate_attempts": 1
+    },
+    {
+      "step": 6,
+      "action": "FLAG_DUPLICATE_04",
+      "bank": "BANK_B",
+      "tx_hash": "0x2826b6377ccd212447c5ad88692cf1f8b3194dc341ea76dd33b4a6e5aff07736",
+      "status": "CONFIRMED",
+      "block_number": 61747284,
+      "explorer_url": "https://testnet.snowscan.xyz/tx/0x2826b6377ccd212447c5ad88692cf1f8b3194dc341ea76dd33b4a6e5aff07736",
+      "invoice_key": "0x656c0c40942a981500f6420c8f4ef56886728b5ed30674ea30268263df32ec09",
+      "max_financeable_cents": null,
+      "request_id": null,
+      "request_status": null,
+      "reject_reason": null,
+      "total_financed_cents": null,
+      "total_reserved_cents": null,
+      "remaining_capacity_cents": null,
+      "duplicate_attempts": 2
+    },
+    {
+      "step": 7,
+      "action": "REQUEST_50K",
+      "bank": "BANK_B",
+      "tx_hash": "0x6a0b3f335ebbe52986c5ae90c24a4358feca66395f41b06599306ae9ad7db229",
+      "status": "CONFIRMED",
+      "block_number": 61747285,
+      "explorer_url": "https://testnet.snowscan.xyz/tx/0x6a0b3f335ebbe52986c5ae90c24a4358feca66395f41b06599306ae9ad7db229",
+      "invoice_key": "0x656c0c40942a981500f6420c8f4ef56886728b5ed30674ea30268263df32ec09",
+      "max_financeable_cents": null,
+      "request_id": 5,
+      "request_status": "REJECTED_BY_CONTRACT",
+      "reject_reason": "LIMIT_EXCEEDED",
+      "total_financed_cents": null,
+      "total_reserved_cents": null,
+      "remaining_capacity_cents": null,
+      "duplicate_attempts": null
+    },
+    {
+      "step": "8a",
+      "action": "REQUEST_30K",
+      "bank": "BANK_B",
+      "tx_hash": "0xc32f3a3190b12d84f00b47d7fdcd29389676244a09668999e9fdc7ee05994f4a",
+      "status": "CONFIRMED",
+      "block_number": 61747288,
+      "explorer_url": "https://testnet.snowscan.xyz/tx/0xc32f3a3190b12d84f00b47d7fdcd29389676244a09668999e9fdc7ee05994f4a",
+      "invoice_key": "0x656c0c40942a981500f6420c8f4ef56886728b5ed30674ea30268263df32ec09",
+      "max_financeable_cents": null,
+      "request_id": 6,
+      "request_status": "PENDING",
+      "reject_reason": "NONE",
+      "total_financed_cents": null,
+      "total_reserved_cents": null,
+      "remaining_capacity_cents": null,
+      "duplicate_attempts": null
+    },
+    {
+      "step": "8b",
+      "action": "APPROVE_30K",
+      "bank": "BANK_B",
+      "tx_hash": "0x5ab79fcabc35295e36ff59c9197f0a5aea88bd8914035a9208c0506fa576f263",
+      "status": "CONFIRMED",
+      "block_number": 61747293,
+      "explorer_url": "https://testnet.snowscan.xyz/tx/0x5ab79fcabc35295e36ff59c9197f0a5aea88bd8914035a9208c0506fa576f263",
+      "invoice_key": "0x656c0c40942a981500f6420c8f4ef56886728b5ed30674ea30268263df32ec09",
+      "max_financeable_cents": null,
+      "request_id": 6,
+      "request_status": null,
+      "reject_reason": null,
+      "total_financed_cents": 7000000,
+      "total_reserved_cents": 0,
+      "remaining_capacity_cents": 1000000,
+      "duplicate_attempts": null
+    }
+  ],
+  "analyses": [
+    {
+      "filename": "01_original_INV-001.pdf",
+      "document_id": 6,
+      "risk_score": 40,
+      "risk_level": "MEDIUM",
+      "duplicate_type": "SIMILAR",
+      "duplicate_similarity": 0.85,
+      "matched_document_id": 1,
+      "matched_invoice_key": "0x65dff32237c5028d20ff77ea046a6a7867fbf47df798539360823ea34e2153de",
+      "matching_fields": [
+        "supplier_name",
+        "buyer_id",
+        "buyer_name",
+        "total_amount",
+        "invoice_date",
+        "description"
+      ],
+      "differences": [
+        {
+          "field": "supplier_id",
+          "a": "SUP-001-ZAT6",
+          "b": "SUP-001"
+        }
+      ],
+      "detected_anomalies": [],
+      "explanation": [
+        "Structurally similar to document #1 (similarity 0.850 >= 0.85): +40 base +0 proximity bonus = +40 points.",
+        "Total risk score: 40/100 \u2192 MEDIUM (ADDITIONAL_VERIFICATION)."
+      ],
+      "recommendation": "ADDITIONAL_VERIFICATION",
+      "disclaimer": "Heuristic, rule-based assessment on synthetic data. Not a validated fraud probability. A human bank officer makes the final decision.",
+      "blockchain_verification": null
+    },
+    {
+      "filename": "03_modified_number_INV-999.pdf",
+      "document_id": 7,
+      "risk_score": 65,
+      "risk_level": "HIGH",
+      "duplicate_type": "SAME_FINGERPRINT",
+      "duplicate_similarity": 1.0,
+      "matched_document_id": 6,
+      "matched_invoice_key": "0x656c0c40942a981500f6420c8f4ef56886728b5ed30674ea30268263df32ec09",
+      "matching_fields": [
+        "supplier_id",
+        "supplier_name",
+        "buyer_id",
+        "buyer_name",
+        "total_amount",
+        "invoice_date",
+        "description"
+      ],
+      "differences": [
+        {
+          "field": "invoice_number",
+          "a": "INV-999",
+          "b": "INV-001"
+        }
+      ],
+      "detected_anomalies": [
+        {
+          "code": "INVOICE_NUMBER_SEQUENCE",
+          "message": "Invoice number 'INV-999' (sequence 999) jumps 998 ahead of the previous maximum (1) from the same supplier, exceeding the allowed jump of 100.",
+          "points": 5
+        }
+      ],
+      "explanation": [
+        "Same canonical invoice fingerprint as document #6 (same supplier/buyer/amount/date/currency, different file): +60 points.",
+        "Anomaly [INVOICE_NUMBER_SEQUENCE]: Invoice number 'INV-999' (sequence 999) jumps 998 ahead of the previous maximum (1) from the same supplier, exceeding the allowed jump of 100. (+5 points)",
+        "Total risk score: 65/100 \u2192 HIGH (MANUAL_REVIEW)."
+      ],
+      "recommendation": "MANUAL_REVIEW",
+      "disclaimer": "Heuristic, rule-based assessment on synthetic data. Not a validated fraud probability. A human bank officer makes the final decision.",
+      "blockchain_verification": null
+    },
+    {
+      "filename": "04_modified_amount_date.pdf",
+      "document_id": 8,
+      "risk_score": 59,
+      "risk_level": "MEDIUM",
+      "duplicate_type": "SIMILAR",
+      "duplicate_similarity": 0.955,
+      "matched_document_id": 6,
+      "matched_invoice_key": "0x656c0c40942a981500f6420c8f4ef56886728b5ed30674ea30268263df32ec09",
+      "matching_fields": [
+        "supplier_id",
+        "supplier_name",
+        "buyer_id",
+        "buyer_name",
+        "total_amount",
+        "description"
+      ],
+      "differences": [
+        {
+          "field": "total_amount",
+          "a": 9950000,
+          "b": 10000000
+        },
+        {
+          "field": "invoice_date",
+          "a": "2026-11-21",
+          "b": "2026-11-20"
+        },
+        {
+          "field": "invoice_number",
+          "a": "INV-002",
+          "b": "INV-001"
+        }
+      ],
+      "detected_anomalies": [
+        {
+          "code": "INVOICE_NUMBER_SEQUENCE",
+          "message": "Invoice number 'INV-002' (sequence 2) is lower than a previously seen invoice from the same supplier (max sequence: 999). Out-of-order numbering may indicate backdating.",
+          "points": 5
+        }
+      ],
+      "explanation": [
+        "Structurally similar to document #6 (similarity 0.955 >= 0.85): +40 base +14 proximity bonus = +54 points.",
+        "Anomaly [INVOICE_NUMBER_SEQUENCE]: Invoice number 'INV-002' (sequence 2) is lower than a previously seen invoice from the same supplier (max sequence: 999). Out-of-order numbering may indicate backdating. (+5 points)",
+        "Total risk score: 59/100 \u2192 MEDIUM (ADDITIONAL_VERIFICATION)."
+      ],
+      "recommendation": "ADDITIONAL_VERIFICATION",
+      "disclaimer": "Heuristic, rule-based assessment on synthetic data. Not a validated fraud probability. A human bank officer makes the final decision.",
+      "blockchain_verification": null
+    }
+  ],
+  "assertions": [
+    {
+      "name": "totalFinanced == 7000000 cents",
+      "passed": true,
+      "expected": 7000000,
+      "actual": 7000000
+    },
+    {
+      "name": "remainingCapacity == 1000000 cents",
+      "passed": true,
+      "expected": 1000000,
+      "actual": 1000000
+    },
+    {
+      "name": "duplicateAttempts == 2",
+      "passed": true,
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "name": "history statuses == [APPROVED, REJECTED_BY_CONTRACT, APPROVED]",
+      "passed": true,
+      "expected": [
+        "APPROVED",
+        "REJECTED_BY_CONTRACT",
+        "APPROVED"
+      ],
+      "actual": [
+        "APPROVED",
+        "REJECTED_BY_CONTRACT",
+        "APPROVED"
+      ]
+    }
+  ]
+}
