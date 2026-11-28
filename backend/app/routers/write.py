@@ -14,7 +14,7 @@ from sqlalchemy.orm import Session
 from .. import models, schemas
 from ..config import settings
 from ..database import SessionLocal
-from ..services.blockchain import ContractRevertError, blockchain
+from ..services.blockchain import BlockchainUnavailableError, ContractRevertError, blockchain
 
 router = APIRouter(prefix="/api", tags=["write"])
 
@@ -101,6 +101,8 @@ def _run_write(db: Session, invoice_key: str, institution: str, amount: int, fn_
 
     try:
         raw = fn_call(on_broadcast)
+    except BlockchainUnavailableError as exc:
+        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(exc))
     except ContractRevertError as exc:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc))
     except ValueError as exc:

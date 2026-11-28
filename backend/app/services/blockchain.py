@@ -10,37 +10,72 @@ class ContractRevertError(Exception):
     """Raised when gas estimation indicates the contract call would revert."""
     pass
 
+
+class BlockchainUnavailableError(Exception):
+    """Raised when the Fuji RPC endpoint is unreachable or misconfigured."""
+    pass
+
+
 class Blockchain:
-    """Read‑only wrapper around the deployed InvoiceRegistry contract on Avalanche Fuji.
-    All calls are view‑only (`call()`) – no state‑changing transactions are sent.
+    """Lazy wrapper around the deployed InvoiceRegistry contract on Avalanche Fuji.
+    Does NOT connect to the RPC on import; connects on first RPC use.
     """
 
-    EXPECTED_CHAIN_ID = 43113
     NETWORK_NAME = "Avalanche Fuji"
 
     def __init__(self) -> None:
-        # Initialise Web3 HTTP provider
-        self.web3 = Web3(Web3.HTTPProvider(settings.fuji_rpc_url))
-        if not self.web3.is_connected():
-            raise RuntimeError("Unable to connect to Fuji RPC endpoint")
-
-        # Verify we are on the expected chain
-        chain_id = self.web3.eth.chain_id
-        if chain_id != self.EXPECTED_CHAIN_ID:
-            raise RuntimeError(f"Unexpected chain ID {chain_id}, expected {self.EXPECTED_CHAIN_ID}")
-
-        # Load contract address (prefer Settings if already populated)
-        self.contract_address = self._load_address()
-        self.contract_address = Web3.to_checksum_address(self.contract_address)
-
-        # Ensure bytecode exists at that address (non‑empty)
-        code = self.web3.eth.get_code(self.contract_address)
-        if not code or code == b"\x00":
-            raise RuntimeError("No contract bytecode found at the configured address")
-
-        # Load ABI (prefer Settings)
+        self.EXPECTED_CHAIN_ID = int(settings.chain_id or 43113)
+        self.contract_address = Web3.to_checksum_address(
+            settings.contract_address or self._load_address()
+        )
         self.abi = settings.contract_abi or self._load_abi()
-        self.contract = self.web3.eth.contract(address=self.contract_address, abi=self.abi)
+        self._web3: Optional[Web3] = None
+        self._contract = None
+        # Offline contract instance (no RPC call) so ABI encoding / test patching works pre-connect
+        self._offline_contract = Web3().eth.contract(
+            address=self.contract_address, abi=self.abi
+        )
+
+    def _ensure_connected(self) -> None:
+        if self._web3 is not None:
+            return
+        try:
+            w3 = Web3(Web3.HTTPProvider(settings.fuji_rpc_url, request_kwargs={"timeout": 10}))
+            if not w3.is_connected():
+                raise BlockchainUnavailableError("Unable to connect to Fuji RPC endpoint")
+            chain_id = w3.eth.chain_id
+            if chain_id != self.EXPECTED_CHAIN_ID:
+                raise BlockchainUnavailableError(
+                    f"Unexpected chain ID {chain_id}, expected {self.EXPECTED_CHAIN_ID}"
+                )
+            code = w3.eth.get_code(self.contract_address)
+            if not code or code == b"\x00":
+                raise BlockchainUnavailableError(
+                    "No contract bytecode found at the configured address"
+                )
+            self._web3 = w3
+            self._contract = w3.eth.contract(address=self.contract_address, abi=self.abi)
+        except BlockchainUnavailableError:
+            raise
+        except Exception as exc:
+            raise BlockchainUnavailableError(f"Fuji RPC unavailable: {exc}") from exc
+
+    @property
+    def web3(self) -> Web3:
+        self._ensure_connected()
+        return self._web3
+
+    @web3.setter
+    def web3(self, value) -> None:
+        self._web3 = value
+
+    @property
+    def contract(self):
+        return self._contract if self._contract is not None else self._offline_contract
+
+    @contract.setter
+    def contract(self, value) -> None:
+        self._contract = value
 
     # ---------------------------------------------------------------------
     # Helper loaders – used only if Settings did not already populate the values

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
+  API_BASE,
   analyzeDocument,
   approveFinancing,
   flagDuplicate,
@@ -412,6 +413,33 @@ export default function App() {
           </div>
         )}
         <ErrorAlert message={errorMsg} onDismiss={() => setErrorMsg('')} />
+
+        {/* Try the demo panel */}
+        <section className="rounded-lg border border-blue-200 bg-blue-50/70 p-4 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="text-base font-bold text-slate-900">Try the demo</h2>
+              <p className="text-xs text-slate-600">
+                Free hosting: the first load can take about a minute, and local data resets when the server restarts; blockchain records on Avalanche Fuji are permanent. Synthetic data, testnet prototype.
+              </p>
+            </div>
+            <a
+              href={`${API_BASE}/api/demo/sample-invoices`}
+              download
+              className="shrink-0 rounded-md bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-700"
+            >
+              Download fresh demo invoices (creates a new on-chain invoice each time)
+            </a>
+          </div>
+          <ol className="grid gap-1.5 text-xs text-slate-700 sm:grid-cols-2 lg:grid-cols-3 list-decimal list-inside">
+            <li>Role <b>Bank A</b>: upload <code>01_original</code>, Analyze, Register.</li>
+            <li>Request <code>40000</code>, Approve.</li>
+            <li>Upload <code>03_modified_number</code>, Analyze; switch to <b>Bank B</b> and Flag Duplicate.</li>
+            <li>Upload <code>04_modified_amount_date</code>, Analyze, Flag Duplicate.</li>
+            <li>As <b>Bank B</b> request <code>50000</code>: the contract rejects it.</li>
+            <li>Request <code>30000</code>, Approve.</li>
+          </ol>
+        </section>
 
         {/* 2. Role Selector */}
         <section className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3">

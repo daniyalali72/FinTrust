@@ -1,4 +1,11 @@
-const API_BASE = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000').replace(/\/+$/, '');
+const envApiBase = import.meta.env.VITE_API_BASE_URL;
+export const API_BASE = (
+  envApiBase !== undefined && envApiBase !== ''
+    ? envApiBase
+    : import.meta.env.DEV
+    ? 'http://localhost:8000'
+    : ''
+).replace(/\/+$/, '');
 const DEFAULT_TIMEOUT_MS = 120_000;
 
 export class ApiError extends Error {
